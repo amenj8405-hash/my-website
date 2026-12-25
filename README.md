@@ -1,7 +1,7 @@
 # AI Art Shop
 
 A shop website for selling AI-made pictures as digital downloads.
-It is published with GitHub Pages.
+It is published with GitHub Pages at https://dreamframe.isroot.in/.
 
 ## How the shop works
 
@@ -29,17 +29,23 @@ The bot needs credits on your WaveSpeedAI account. Each run makes one picture.
 Edit `bot/prompts.json`. Each run uses the first prompt and moves it to the
 end of the list. You can also edit `title`, `description` and `price`.
 
-## How to add payment links
+## How buyers pay
 
-Each picture has a `buy` value in `products.json`. Change `#contact` to your
-real checkout link for that picture. You get the link from the shop service
-you use, for example Payhip.
+Buyers pay with Cash App at https://cash.app/$amenjohnson13. Every picture has a
+`buy` value in `products.json` that points to that link. New pictures made by
+the bot also use that link.
+
+After paying, the buyer emails the receipt to amenj8405@gmail.com. Then send the
+full-size file back by email. GitHub Pages cannot check payments or send files,
+so this step is manual.
+
+Venmo and PayPal are coming soon.
+
+For debit and credit card payments, the Cash App account must be a Cash App for
+Business account. A personal Cash App account can only receive money from other
+Cash App accounts.
 
 ## Pages settings
 
-In the repository, open Settings, then Pages. Set Source to "Deploy from a
-branch", Branch to `main`, folder to `/ (root)`, and click Save.
-
-## Live site
-
-https://amenj8405-hash.github.io/my-website/
+Custom domain: `dreamframe.isroot.in` (file `CNAME`). Source: branch `main`,
+folder `/ (root)`.

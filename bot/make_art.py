@@ -33,7 +33,7 @@ API_BASE = "https://api.wavespeed.ai/api/v3"
 MODEL = "wavespeed-ai/z-image/turbo"
 SIZE = "1024*1024"
 DEFAULT_PRICE = "$5"
-DEFAULT_BUY = "#contact"
+DEFAULT_BUY = "https://cash.app/$amenjohnson13"
 DEFAULT_DESCRIPTION = "AI-made picture. Instant digital download."
 ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -113,7 +113,7 @@ def main():
     if not api_key:
         print(
             "WAVESPEED_API_KEY is missing. Add it as a repository secret named "
-            "WAVESPEED_API_KEY (Settings > Secrets and variables > Actions).",
+            "waveaiapi (Settings > Secrets and variables > Actions).",
             file=sys.stderr,
         )
         return 1

@@ -5,7 +5,7 @@
     "description": "Write one short line about this picture here.",
     "price": "$5",
     "image": "images/placeholder-1.svg",
-    "buy": "#contact"
+    "buy": "https://cash.app/$amenjohnson13"
   },
   {
     "id": "picture-two",
@@ -13,7 +13,7 @@
     "description": "Write one short line about this picture here.",
     "price": "$5",
     "image": "images/placeholder-2.svg",
-    "buy": "#contact"
+    "buy": "https://cash.app/$amenjohnson13"
   },
   {
     "id": "picture-three",
@@ -21,7 +21,7 @@
     "description": "Write one short line about this picture here.",
     "price": "$5",
     "image": "images/placeholder-3.svg",
-    "buy": "#contact"
+    "buy": "https://cash.app/$amenjohnson13"
   },
   {
     "id": "picture-four",
@@ -29,6 +29,6 @@
     "description": "Write one short line about this picture here.",
     "price": "$5",
     "image": "images/placeholder-4.svg",
-    "buy": "#contact"
+    "buy": "https://cash.app/$amenjohnson13"
   }
 ]

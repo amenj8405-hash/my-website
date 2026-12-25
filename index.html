@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Website</title>
-  <meta name="description" content="A simple personal website." />
+  <title>AI Art Shop</title>
+  <meta name="description" content="Buy original AI-made pictures as digital downloads." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="#top">My Website</a>
+      <a class="brand" href="#top">AI Art Shop</a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#how">How it works</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -21,56 +21,115 @@
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Welcome</p>
-      <h1>Hi, I am <span class="accent">Your Name</span>.</h1>
+      <p class="eyebrow">Digital art downloads</p>
+      <h1>AI art you can <span class="accent">make your own</span>.</h1>
       <p class="lead">
-        This is my corner of the internet. I build things, learn new skills,
-        and share what I make here.
+        Original pictures made with AI. Pick one, pay online, and get the
+        full-size file as an instant download.
       </p>
       <div class="hero-actions">
-        <a class="button" href="#projects">See my work</a>
-        <a class="button button-ghost" href="#contact">Get in touch</a>
+        <a class="button" href="#gallery">See the gallery</a>
+        <a class="button button-ghost" href="#how">How it works</a>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About me</h2>
-      <p>
-        Write a short paragraph about yourself here. Say what you do, what you
-        enjoy, and what you are learning right now.
-      </p>
-    </section>
+    <section id="gallery" class="section">
+      <h2>Gallery</h2>
+      <p>Each picture is a digital download. Click Buy to purchase it.</p>
 
-    <section id="projects" class="section">
-      <h2>Projects</h2>
       <div class="cards">
         <article class="card">
-          <h3>Project One</h3>
-          <p>A short sentence about this project and why it matters.</p>
-          <a href="#" class="card-link">View project</a>
+          <div class="thumb">
+            <!-- Replace this placeholder with your real picture:
+                 <img src="images/picture-1.jpg" alt="Describe the picture" /> -->
+            <img src="images/placeholder-1.svg" alt="Picture placeholder" />
+          </div>
+          <div class="card-body">
+            <h3>Picture One</h3>
+            <p>Write one short line about this picture here.</p>
+            <div class="price-row">
+              <span class="price">$5</span>
+              <!-- Replace this link with your real payment link for this picture. -->
+              <a class="button button-small" href="#contact">Buy</a>
+            </div>
+          </div>
         </article>
+
         <article class="card">
-          <h3>Project Two</h3>
-          <p>A short sentence about this project and why it matters.</p>
-          <a href="#" class="card-link">View project</a>
+          <div class="thumb">
+            <img src="images/placeholder-2.svg" alt="Picture placeholder" />
+          </div>
+          <div class="card-body">
+            <h3>Picture Two</h3>
+            <p>Write one short line about this picture here.</p>
+            <div class="price-row">
+              <span class="price">$5</span>
+              <a class="button button-small" href="#contact">Buy</a>
+            </div>
+          </div>
         </article>
+
         <article class="card">
-          <h3>Project Three</h3>
-          <p>A short sentence about this project and why it matters.</p>
-          <a href="#" class="card-link">View project</a>
+          <div class="thumb">
+            <img src="images/placeholder-3.svg" alt="Picture placeholder" />
+          </div>
+          <div class="card-body">
+            <h3>Picture Three</h3>
+            <p>Write one short line about this picture here.</p>
+            <div class="price-row">
+              <span class="price">$5</span>
+              <a class="button button-small" href="#contact">Buy</a>
+            </div>
+          </div>
         </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="images/placeholder-4.svg" alt="Picture placeholder" />
+          </div>
+          <div class="card-body">
+            <h3>Picture Four</h3>
+            <p>Write one short line about this picture here.</p>
+            <div class="price-row">
+              <span class="price">$5</span>
+              <a class="button button-small" href="#contact">Buy</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <h3>Pick a picture</h3>
+          <p>Look through the gallery and choose the one you like.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <h3>Pay online</h3>
+          <p>Click Buy and pay with your card on a secure checkout page.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <h3>Download your file</h3>
+          <p>Get the full-size image right after payment.</p>
+        </div>
       </div>
     </section>
 
     <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Want to talk? Send me an email.</p>
+      <h2>Questions?</h2>
+      <p>Send me an email and I will help you.</p>
+      <!-- Replace this email address with your own. -->
       <a class="button" href="mailto:you@example.com">you@example.com</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 My Website</p>
+    <p>&copy; 2026 AI Art Shop</p>
   </footer>
 </body>
 </html>

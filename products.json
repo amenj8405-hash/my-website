@@ -1,0 +1,34 @@
+[
+  {
+    "id": "picture-one",
+    "title": "Picture One",
+    "description": "Write one short line about this picture here.",
+    "price": "$5",
+    "image": "images/placeholder-1.svg",
+    "buy": "#contact"
+  },
+  {
+    "id": "picture-two",
+    "title": "Picture Two",
+    "description": "Write one short line about this picture here.",
+    "price": "$5",
+    "image": "images/placeholder-2.svg",
+    "buy": "#contact"
+  },
+  {
+    "id": "picture-three",
+    "title": "Picture Three",
+    "description": "Write one short line about this picture here.",
+    "price": "$5",
+    "image": "images/placeholder-3.svg",
+    "buy": "#contact"
+  },
+  {
+    "id": "picture-four",
+    "title": "Picture Four",
+    "description": "Write one short line about this picture here.",
+    "price": "$5",
+    "image": "images/placeholder-4.svg",
+    "buy": "#contact"
+  }
+]

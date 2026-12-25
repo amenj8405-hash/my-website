@@ -21,7 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Make one new picture
         env:
-          WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
+          # The key can be stored as a repo secret named waveaiapi (or WAVEAIAAPI).
+          WAVESPEED_API_KEY: ${{ secrets.waveaiapi || secrets.WAVEAIAAPI || secrets.WAVESPEED_API_KEY }}
         run: python bot/make_art.py
       - name: Save the picture and the product list
         run: |

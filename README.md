@@ -18,7 +18,7 @@ It is published with GitHub Pages.
 1. Make an account at https://wavespeed.ai and make an API key at
    https://wavespeed.ai/accesskey.
 2. In this repo, open Settings > Secrets and variables > Actions, then click
-   **New repository secret**. Name it `WAVESPEED_API_KEY` and paste the key.
+   **New repository secret**. Name it `waveaiapi` and paste the key.
 3. Open the Actions tab, click **Make AI art**, then click **Run workflow**.
 4. When the run is green, the new picture shows on the site.
 

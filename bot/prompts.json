@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Misty Peaks",
+    "description": "Sunrise over layered mountains, soft gold sky, one small tree on a cliff.",
+    "prompt": "Dreamy misty mountain range at sunrise, soft pastel pink and gold sky, layered blue ridges, tiny lone tree on a cliff in the foreground, painterly digital illustration, high detail, serene mood"
+  },
+  {
+    "title": "Neon Rain",
+    "description": "A rainy city street at night, dark with purple and cyan neon.",
+    "prompt": "Futuristic neon cyberpunk city street at night after rain, glowing purple and cyan signs, wet reflective pavement, a small figure with an umbrella walking away, cinematic digital art, rich colors"
+  },
+  {
+    "title": "Garden Robot",
+    "description": "A small friendly robot resting in a field of wildflowers.",
+    "prompt": "Cute small round robot sitting in a field of wildflowers, warm afternoon light, soft bokeh background, friendly glowing eyes, whimsical digital painting, pastel colors"
+  },
+  {
+    "title": "Ocean Waves",
+    "description": "Abstract waves in teal, navy and gold. Good as wall art.",
+    "prompt": "Abstract ocean waves in deep teal and navy with streaks of gold and white foam, fluid marbled textures, elegant modern wall art, smooth gradients, high detail"
+  },
+  {
+    "title": "Sky Castle",
+    "description": "A fantasy castle on a floating island above the clouds.",
+    "prompt": "Floating island with a fantasy castle, waterfalls falling into clouds, pink blossom trees, dramatic sunset sky, epic fantasy digital illustration, detailed, magical atmosphere"
+  },
+  {
+    "title": "Space Cat",
+    "description": "A cat in a space helmet, with stars in the visor.",
+    "prompt": "Portrait of an astronaut cat wearing a white space helmet, reflective visor showing stars, soft studio lighting against a dark blue background, playful yet realistic digital art, crisp detail"
+  },
+  {
+    "title": "Desert Dunes",
+    "description": "Long shadows across warm sand under a wide evening sky.",
+    "prompt": "Vast desert sand dunes at golden hour, long soft shadows, warm orange and amber light, a thin crescent moon in a wide pastel sky, minimalist fine art photography style, high detail"
+  },
+  {
+    "title": "Forest Cabin",
+    "description": "A small cabin in a quiet pine forest with soft fog.",
+    "prompt": "Cozy wooden cabin in a quiet pine forest at dawn, soft fog between tall trees, warm light glowing in the windows, calm mood, detailed digital painting"
+  },
+  {
+    "title": "Deep Bloom",
+    "description": "A close-up flower with bright petals and deep shadows.",
+    "prompt": "Macro view of a single exotic flower in full bloom, vivid magenta and orange petals, tiny water drops, dark green soft background, crisp detail, studio lighting, digital art"
+  },
+  {
+    "title": "Night Train",
+    "description": "A glowing train crossing a bridge toward distant hills.",
+    "prompt": "Vintage train with warm glowing windows crossing a tall stone bridge at blue hour, mist over a river valley, distant purple hills, cinematic digital illustration, rich detail"
+  }
+]

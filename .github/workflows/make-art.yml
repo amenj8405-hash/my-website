@@ -1,0 +1,36 @@
+name: Make AI art
+
+on:
+  schedule:
+    # Every day at 15:00 UTC (about 10:00 in New York, 19:00 in London in winter).
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make-art:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make one new picture
+        env:
+          WAVESPEED_API_KEY: ${{ secrets.WAVESPEED_API_KEY }}
+        run: python bot/make_art.py
+      - name: Save the picture and the product list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images products.json bot/prompts.json
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+          else
+            git commit -m "Add a new AI picture"
+            git push
+          fi

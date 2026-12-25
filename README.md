@@ -1,25 +1,39 @@
 # AI Art Shop
 
-A simple shop website for selling AI-made pictures as digital downloads.
+A shop website for selling AI-made pictures as digital downloads.
 It is published with GitHub Pages.
 
-## How to add your pictures
+## How the shop works
 
-1. Put your image files in the `images/` folder. For example: `images/picture-1.jpg`.
-2. In `index.html`, in the gallery, replace the placeholder line:
-   `<img src="images/placeholder-1.svg" alt="Picture placeholder" />`
-   with:
-   `<img src="images/picture-1.jpg" alt="Describe the picture" />`
-3. Change the title, the short text and the price for each picture in `index.html`.
+- `products.json` is the list of pictures for sale. The page builds the gallery
+  from this file with `shop.js`.
+- `images/` holds the picture files.
+- `bot/prompts.json` holds the prompts for the picture bot.
+- `bot/make_art.py` makes one picture and adds it to `products.json`.
+- `.github/workflows/make-art.yml` runs the bot every day, and also when you
+  start it by hand.
+
+## Turn on the picture bot
+
+1. Make an account at https://wavespeed.ai and make an API key at
+   https://wavespeed.ai/accesskey.
+2. In this repo, open Settings > Secrets and variables > Actions, then click
+   **New repository secret**. Name it `WAVESPEED_API_KEY` and paste the key.
+3. Open the Actions tab, click **Make AI art**, then click **Run workflow**.
+4. When the run is green, the new picture shows on the site.
+
+The bot needs credits on your WaveSpeedAI account. Each run makes one picture.
+
+## How to add or change prompts
+
+Edit `bot/prompts.json`. Each run uses the first prompt and moves it to the
+end of the list. You can also edit `title`, `description` and `price`.
 
 ## How to add payment links
 
-Each Buy button is a link. For example:
-
-`<a class="button button-small" href="#contact">Buy</a>`
-
-Replace `#contact` with your real checkout link for that picture.
-You get the checkout link from the service you use to take payments.
+Each picture has a `buy` value in `products.json`. Change `#contact` to your
+real checkout link for that picture. You get the link from the shop service
+you use, for example Payhip.
 
 ## Pages settings
 

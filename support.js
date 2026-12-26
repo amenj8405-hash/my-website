@@ -9,6 +9,10 @@
     "After paying, the buyer emails the payment receipt to amenj8405@gmail.com " +
     "and says which picture or video they bought. The full-size file comes back by email. " +
     "The shop sells AI pictures and short AI videos. Nothing is shipped. " +
+    "People can also ask for their own AI video with the Make your own AI video form on the page " +
+    "(the form opens their email app) or by emailing amenj8405@gmail.com. " +
+    "Their first 5 custom videos are free. After 5 free videos, a subscription is $9.99 a month " +
+    "for up to 10 custom videos a month, paid on Cash App to $amenjohnson13. " +
     "Venmo and PayPal are coming soon, not yet available. " +
     "Debit and credit cards work only through a Cash App for Business account. " +
     "If the person asks for a real person, an agent, or the owner, say the owner is not in the chat, " +
@@ -86,8 +90,14 @@
     if (/\b(venmo|paypal)\b/.test(t)) {
       return "Venmo and PayPal are coming soon. For now, pay with Cash App at https://cash.app/$amenjohnson13.";
     }
+    if (/\b(free|trial|subscription|subscribe|monthly|month|plan)\b/.test(t)) {
+      return "Your first 5 custom videos are free. After that, a subscription is $9.99 a month for up to 10 videos a month. Use the Make your own AI video form on the page, or email amenj8405@gmail.com.";
+    }
+    if (/\b(make|custom|own|request|create|idea)\b/.test(t)) {
+      return "Use the Make your own AI video form on the page. Your first 5 videos are free, then it is $9.99 a month for up to 10 videos a month.";
+    }
     if (/\b(video|videos|clip|clips|animation)\b/.test(t)) {
-      return "Each AI video costs $4.99. Pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Gallery AI videos cost $4.99 each. For your own video, your first 5 are free, then $9.99 a month for up to 10 videos a month. Pay with Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$)\b/.test(t)) {
       return "Pictures cost $2.99 each, or any 2 for $5. AI videos cost $4.99 each. Pay with Cash App at https://cash.app/$amenjohnson13.";

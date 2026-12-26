@@ -4,12 +4,15 @@
     "You are the support helper for AI Art Shop (dreamframe.isroot.in). " +
     "Facts: Each picture costs $2.99 (USD) unless the price on the card says otherwise. " +
     "Any 2 pictures cost $5 together: the buyer pays $5 and says which 2 pictures in the email. " +
+    "Each AI video costs $4.99 (USD). " +
     "Payment is by Cash App to $amenjohnson13 (https://cash.app/$amenjohnson13). " +
     "After paying, the buyer emails the payment receipt to amenj8405@gmail.com " +
-    "and says which picture they bought. The full-size file comes back by email. " +
+    "and says which picture or video they bought. The full-size file comes back by email. " +
+    "The shop sells AI pictures and short AI videos. Nothing is shipped. " +
     "Venmo and PayPal are coming soon, not yet available. " +
     "Debit and credit cards work only through a Cash App for Business account. " +
-    "The pictures are digital downloads made with AI. Nothing is shipped. " +
+    "If the person asks for a real person, an agent, or the owner, say the owner is not in the chat, " +
+    "and tell them to tap the Email the owner button or email amenj8405@gmail.com. " +
     "For payment problems, missing files, or anything you are not sure about, " +
     "tell the person to email amenj8405@gmail.com. " +
     "Do not invent discounts, refunds, shipping, or other payment methods. " +
@@ -83,19 +86,63 @@
     if (/\b(venmo|paypal)\b/.test(t)) {
       return "Venmo and PayPal are coming soon. For now, pay with Cash App at https://cash.app/$amenjohnson13.";
     }
+    if (/\b(video|videos|clip|clips|animation)\b/.test(t)) {
+      return "Each AI video costs $4.99. Pay with Cash App at https://cash.app/$amenjohnson13.";
+    }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$)\b/.test(t)) {
-      return "Each picture costs $2.99. Any 2 pictures are $5. Pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Pictures cost $2.99 each, or any 2 for $5. AI videos cost $4.99 each. Pay with Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay $2.99 on Cash App to $amenjohnson13: https://cash.app/$amenjohnson13. Any 2 pictures are $5. Venmo and PayPal are coming soon.";
+      return "Pay on Cash App to $amenjohnson13: https://cash.app/$amenjohnson13. Pictures are $2.99 (any 2 for $5) and AI videos are $4.99. Venmo and PayPal are coming soon.";
     }
     if (/\b(file|download|deliver|delivery|receipt|email|order|receive|get)\b/.test(t)) {
-      return "After you pay, email your receipt to amenj8405@gmail.com and say which picture you bought. The full-size file comes back by email.";
+      return "After you pay, email your receipt to amenj8405@gmail.com and say which picture or video you bought. The full-size file comes back by email.";
     }
     if (/\b(human|person|contact|help|owner|refund|problem|issue)\b/.test(t)) {
       return "Email amenj8405@gmail.com and you will get a reply.";
     }
     return "I can help with price, payment, and how you get your file. For anything else, email amenj8405@gmail.com.";
+  }
+
+  var AGENT_RE =
+    /\b(agent|human|real person|live person|owner|representative|manager|customer service|speak to someone|talk to someone)\b/i;
+
+  function isAgentRequest(text) {
+    return AGENT_RE.test(text);
+  }
+
+  function addHandoff(latest) {
+    var box = el("div", "chat-handoff");
+    box.appendChild(
+      el("p", "", "Your message goes into an email so the owner can write back to you.")
+    );
+
+    var body =
+      "Hello,\n\n" + latest + "\n\n(From the shop chat at dreamframe.isroot.in)";
+    var link = el("a", "button button-small", "Email the owner");
+    link.href =
+      "mailto:amenj8405@gmail.com?subject=" +
+      encodeURIComponent("Shop chat: message from a visitor") +
+      "&body=" +
+      encodeURIComponent(body);
+    box.appendChild(link);
+
+    var copy = el("button", "button button-small button-ghost", "Copy owner email");
+    copy.type = "button";
+    copy.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText("amenj8405@gmail.com")
+          .then(function () {
+            copy.textContent = "Copied: amenj8405@gmail.com";
+          })
+          .catch(function () {});
+      }
+    });
+    box.appendChild(copy);
+
+    log.appendChild(box);
+    log.scrollTop = log.scrollHeight;
   }
 
   function askAI(text) {
@@ -152,6 +199,17 @@
 
     input.value = "";
     addMessage("user", text);
+
+    if (isAgentRequest(text)) {
+      addMessage(
+        "bot",
+        "The owner is not in the chat right now. Email the owner at amenj8405@gmail.com and you will get a reply."
+      );
+      addHandoff(text);
+      input.focus();
+      return;
+    }
+
     var typing = addMessage("bot", "Thinking...");
     typing.classList.add("chat-msg-typing");
     setBusy(true);

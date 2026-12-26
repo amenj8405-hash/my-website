@@ -153,6 +153,13 @@ phone apps, and can open chats from the visitor's message.
    Then the Tawk.to chat (with its free AI Assist) runs the chat, and you
    answer in the Tawk.to web dashboard or phone app.
 
+## Security
+
+See [SECURITY.md](SECURITY.md) for what protects the site and the steps the owner
+must take (2FA, secret keys, key rotation). If you add a chat widget such as
+Tawk.to or a shop embed, update the Content Security Policy in `index.html`, or
+the widget will be blocked.
+
 ## Pages settings
 
 In the repository, open Settings, then Pages. Set Source to "Deploy from a

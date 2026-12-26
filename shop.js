@@ -2,6 +2,8 @@
   var grid = document.getElementById("gallery-cards");
   if (!grid) return;
 
+  var FALLBACK_IMAGE = "images/placeholder-1.svg";
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -9,26 +11,46 @@
     return node;
   }
 
+  // Only allow a file on this site or an https link. Blocks javascript:,
+  // data: links and ".." paths that could come from products.json.
+  function safeUrl(value, fallback) {
+    if (typeof value !== "string") return fallback;
+    var url = value.trim();
+    if (!url || url.length > 500) return fallback;
+    if (/^https:\/\/[^\s"'<>]+$/i.test(url)) return url;
+    if (/^[a-z0-9][a-z0-9/_.-]*$/i.test(url) && url.indexOf("..") === -1) return url;
+    return fallback;
+  }
+
+  function text(value, fallback) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+    return fallback;
+  }
+
   function makeCard(item) {
+    if (!item || typeof item !== "object") return null;
     var isVideo = item.type === "video";
+    var title = text(item.title, isVideo ? "AI video" : "AI picture");
     var card = el("article", "card");
 
     var thumb = el("div", "thumb");
-    if (isVideo && item.video) {
+    var videoUrl = isVideo ? safeUrl(item.video, "") : "";
+    if (videoUrl) {
       var video = el("video");
-      video.src = item.video;
-      if (item.image) video.poster = item.image;
+      video.src = videoUrl;
+      var posterUrl = safeUrl(item.image, "");
+      if (posterUrl) video.poster = posterUrl;
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
       video.controls = true;
       video.preload = "metadata";
-      video.setAttribute("aria-label", item.title || "AI video");
+      video.setAttribute("aria-label", title);
       thumb.appendChild(video);
     } else {
       var img = el("img");
-      img.src = item.image;
-      img.alt = item.title || (isVideo ? "AI video" : "AI picture");
+      img.src = safeUrl(item.image, FALLBACK_IMAGE);
+      img.alt = title;
       img.loading = "lazy";
       thumb.appendChild(img);
     }
@@ -36,13 +58,14 @@
     card.appendChild(thumb);
 
     var body = el("div", "card-body");
-    body.appendChild(el("h3", "", item.title));
-    if (item.description) body.appendChild(el("p", "", item.description));
+    body.appendChild(el("h3", "", title));
+    var description = text(item.description, "");
+    if (description) body.appendChild(el("p", "", description));
 
     var row = el("div", "price-row");
-    row.appendChild(el("span", "price", item.price));
+    row.appendChild(el("span", "price", text(item.price, "")));
     var buy = el("a", "button button-small", "Buy");
-    buy.href = item.buy || "#contact";
+    buy.href = safeUrl(item.buy, "#contact");
     row.appendChild(buy);
     body.appendChild(row);
 
@@ -56,9 +79,11 @@
       return res.json();
     })
     .then(function (items) {
+      if (!Array.isArray(items)) throw new Error("products.json is not a list");
       grid.textContent = "";
       items.forEach(function (item) {
-        grid.appendChild(makeCard(item));
+        var card = makeCard(item);
+        if (card) grid.appendChild(card);
       });
     })
     .catch(function () {

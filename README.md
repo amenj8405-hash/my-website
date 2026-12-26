@@ -62,7 +62,7 @@ Offer shown on the page and in the support chat:
 
 - First 5 custom videos per customer are free.
 - After 5 free videos: subscription of $9.99 a month for up to 10 videos a month,
-  paid on Cash App to `$amenjohnson13`.
+  paid by card or Cash App at https://cash.app/$amenjohnson13.
 
 GitHub Pages cannot count videos per customer, block free requests, or charge
 recurring payments. The owner checks the customer's email history by hand and
@@ -86,9 +86,11 @@ credits. Change the prompts in `bot/video_prompts.json`.
 
 ## How buyers pay
 
-Buyers pay with Cash App at https://cash.app/$amenjohnson13. Every picture has a
-`buy` value in `products.json` that points to that link. New pictures made by
-the bot also use that link.
+Buyers pay at https://cash.app/$amenjohnson13 with a debit card, a credit card
+(Visa, Mastercard, American Express, Discover), or their Cash App balance. Every
+picture has a `buy` value in `products.json` that points to that link. New
+pictures made by the bots also use that link (`DEFAULT_BUY` in `bot/make_art.py`
+and `bot/make_video.py`).
 
 After paying, the buyer emails the receipt to amenj8405@gmail.com. Then send the
 full-size file back by email. GitHub Pages cannot check payments or send files,
@@ -96,9 +98,28 @@ so this step is manual.
 
 Venmo and PayPal are coming soon.
 
-For debit and credit card payments, the Cash App account must be a Cash App for
-Business account. A personal Cash App account can only receive money from other
-Cash App accounts.
+### Turn on card payments
+
+Card payments need a Cash App for Business account. A personal Cash App account
+can only receive money from other Cash App accounts. To turn on cards for the
+same link:
+
+1. Open the Cash App app. Tap the profile icon (top right), then **Create a
+   business account**. Follow the steps to verify your identity and business.
+2. Move the `$amenjohnson13` cashtag to the business account when Cash App
+   asks. If you pick a new cashtag instead, send it to me and I will update
+   the links on both sites, `products.json`, and the bots.
+3. Test it: open https://cash.app/$amenjohnson13 in a private browser window.
+   When you see the card form (debit or credit card), cards are on. A green
+   business badge shows in the app.
+
+Cash App takes a fee from each business payment: 2.6% + $0.15 on payments
+from a Cash App account. Other card fees are shown in the app. Cash App does
+not support every business type (for example partnerships and large
+corporations); see https://cash.app/help/us/en-US/6546.
+
+If you would rather use another card service, Stripe Payment Links need a
+Stripe account. Send me the links and I will add them to the Buy buttons.
 
 ## Support chat
 

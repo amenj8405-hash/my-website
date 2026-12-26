@@ -29,6 +29,14 @@ The bot needs credits on your WaveSpeedAI account. Each run makes one picture.
 Edit `bot/prompts.json`. Each run uses the first prompt and moves it to the
 end of the list. You can also edit `title`, `description` and `price`.
 
+## Prices
+
+Each picture costs $2.99. Any 2 pictures cost $5 together.
+
+To change prices, edit `products.json` (the cards), `DEFAULT_PRICE` in
+`bot/make_art.py` (new pictures), and `SYSTEM_PROMPT` plus `localAnswer` in
+`support.js` (the support chat), and the price text in `index.html`.
+
 ## How buyers pay
 
 Buyers pay with Cash App at https://cash.app/$amenjohnson13. Every picture has a
@@ -64,4 +72,4 @@ branch", Branch to `main`, folder to `/ (root)`, and click Save.
 
 ## Live site
 
-https://amenj8405-hash.github.io/my-website/
+https://dreamframe.isroot.in/

@@ -13,6 +13,7 @@
       <a class="brand" href="#top">AI Art Shop</a>
       <ul class="nav-links">
         <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#make">Make a video</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -129,6 +130,20 @@
       </div>
     </section>
 
+    <section id="make" class="section">
+      <h2>Make your own AI video</h2>
+      <p>Tell me what you want to see. Your first 5 videos are free. After that, a subscription is $9.99 a month for up to 10 videos a month, paid on Cash App. Videos are 5 seconds long, 720p, and come by email.</p>
+      <form class="request-form" id="video-request">
+        <label for="vr-idea">What should the video show?</label>
+        <textarea id="vr-idea" rows="3" maxlength="600" required placeholder="Example: a cat surfing a wave at sunset"></textarea>
+        <label for="vr-email">Your email</label>
+        <input id="vr-email" type="email" maxlength="200" required placeholder="you@example.com" />
+        <button class="button" type="submit">Send video request</button>
+        <p class="form-note" id="vr-note">The button opens your email app with the request ready to send. Free videos are counted by email: the first 5 per customer are free.</p>
+      </form>
+      <p>Or email your idea to <a href="mailto:amenj8405@gmail.com">amenj8405@gmail.com</a>.</p>
+    </section>
+
     <section id="how" class="section">
       <h2>How it works</h2>
       <div class="steps">
@@ -186,5 +201,6 @@
 
   <script src="shop.js" defer></script>
   <script src="support.js" defer></script>
+  <script src="video-request.js" defer></script>
 </body>
 </html>

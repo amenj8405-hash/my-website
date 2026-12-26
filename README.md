@@ -47,6 +47,31 @@ shows a small video player and a Video badge on it. Videos without a `"video"`
 file show the poster picture with the badge. Buyers pay the same way as for
 pictures and get the video file by email.
 
+## Make your own video: first 5 free, then subscription
+
+The shop page has a **Make your own AI video** form (`#make` in `index.html`,
+script `video-request.js`). A visitor types an idea and their email, and the
+button opens their email app with the request ready to send to
+amenj8405@gmail.com. The owner makes the video with the video bot and emails
+the file back.
+
+Offer shown on the page and in the support chat:
+
+- First 5 custom videos per customer are free.
+- After 5 free videos: subscription of $9.99 a month for up to 10 videos a month,
+  paid on Cash App to `$amenjohnson13`.
+
+GitHub Pages cannot count videos per customer, block free requests, or charge
+recurring payments. The owner checks the customer's email history by hand and
+sends a Cash App request for the subscription when the 5 free videos are used.
+To change the numbers, edit the text in `#make` in `index.html`, and
+`SYSTEM_PROMPT` plus `localAnswer` in `support.js`.
+
+For automatic limits and automatic monthly card payments, use a checkout
+service. Payhip sells memberships with free trials and recurring card payments
+(free plan: 5% fee per sale plus payment processing; see payhip.com). Setting
+that up needs the owner's Payhip/Stripe account.
+
 ## Turn on the video bot
 
 `bot/make_video.py` makes one 5 second video with WaveSpeedAI

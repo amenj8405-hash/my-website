@@ -53,6 +53,28 @@ To change prices, edit `products.json` (the cards), `DEFAULT_PRICE` in
 videos), and `SYSTEM_PROMPT` plus `localAnswer` in `support.js` (the support
 chat), and the price text in `index.html`.
 
+## Launch offer (first 3 months)
+
+20% off everything until March 31, 2027:
+
+- Picture: $0.79 each, any 2 for $1.19 (regular: $0.99, 2 for $1.49).
+- Gallery video: $1.59 (regular: $1.99).
+- Custom video plan: $7.99 a month for the first 3 months, then $9.99 a month.
+  The first 5 custom videos stay free.
+
+How it works: `products.json` and the bots keep the regular prices. `shop.js`
+and `support.js` show the 20% offer while the date is on or before
+March 31, 2027 (`OFFER_END`). The banner, the card prices, the old price, the
+chat answers and the chat facts all switch back by themselves after that date.
+The shirt shop has the same offer (see its README).
+
+The dates and banner live in `offer.css` (style only) and the `js-price` spans
+in `index.html`.
+
+To change or end the offer, edit `OFFER_END` and `OFFER_RATE` in `shop.js` and
+the `OFFER_END` date in `support.js`, then edit the price text in `index.html`
+and `support.js`.
+
 ## AI videos
 
 Videos are products with `"type": "video"` in `products.json`. A video product

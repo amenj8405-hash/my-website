@@ -18,7 +18,7 @@
     "Any 2 pictures cost " + PRICE_TWO + " together: the buyer pays " + PRICE_TWO + " and says which 2 pictures in the email. " +
     "Each AI video costs " + PRICE_VID + " (USD). " +
     OFFER_LINE +
-    "Payment is at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance. " +
+    "Buyers can pay in two ways: by debit card or credit card (Visa, Mastercard, American Express, Discover) at https://cash.app/$amenjohnson13, or by sending the money in the Cash App app to $amenjohnson13. " +
     "After paying, the buyer emails the payment receipt to amenj8405@gmail.com " +
     "and says which picture or video they bought. The full-size file comes back by email. " +
     "The shop sells AI pictures and short AI videos. Nothing is shipped. " +
@@ -121,7 +121,7 @@
         : "The launch offer has ended. Pictures are $0.99 each (2 for $1.49), AI videos are $1.99 each, and the custom video plan is $9.99 a month.";
     }
     if (/\b(venmo|paypal)\b/.test(t)) {
-      return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
+      return "Venmo and PayPal are coming soon. For now, pay by debit card or credit card at https://cash.app/$amenjohnson13, or send the money in the Cash App app to $amenjohnson13.";
     }
     if (/\b(free|trial|subscription|subscribe|monthly|month|plan)\b/.test(t)) {
       return "Your first 5 custom videos are free. After that, a subscription is " + PRICE_PLAN + " a month for up to 10 videos a month" + (OFFER ? " (launch price for the first 3 months, then $9.99)" : "") + ", paid by card or Cash App. Use the Make your own AI video form on the page, or email amenj8405@gmail.com.";
@@ -139,7 +139,7 @@
       return "Pictures cost " + PRICE_PIC + " each, or any 2 for " + PRICE_TWO + ". AI videos cost " + PRICE_VID + " each. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Pictures are " + PRICE_PIC + " (any 2 for " + PRICE_TWO + ") and AI videos are " + PRICE_VID + ". Venmo and PayPal are coming soon.";
+      return "Pay by card at https://cash.app/$amenjohnson13, or in the Cash App app to $amenjohnson13. Pictures are " + PRICE_PIC + " (any 2 for " + PRICE_TWO + ") and AI videos are " + PRICE_VID + ". Venmo and PayPal are coming soon.";
     }
     if (/\b(file|download|deliver|delivery|receipt|email|order|receive|get)\b/.test(t)) {
       return "After you pay, email your receipt to amenj8405@gmail.com and say which picture or video you bought. The full-size file comes back by email.";

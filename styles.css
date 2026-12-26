@@ -466,6 +466,58 @@ main {
   font-size: 0.78rem;
 }
 
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.request-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.request-form textarea,
+.request-form input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.request-form textarea {
+  resize: vertical;
+}
+
+.request-form textarea:focus,
+.request-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.request-form .button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-note {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 @media (max-width: 520px) {
   .hero {
     padding: 3rem 0 2.5rem;

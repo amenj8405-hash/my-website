@@ -32,10 +32,29 @@ end of the list. You can also edit `title`, `description` and `price`.
 ## Prices
 
 Each picture costs $2.99. Any 2 pictures cost $5 together.
+Each AI video costs $4.99.
 
 To change prices, edit `products.json` (the cards), `DEFAULT_PRICE` in
-`bot/make_art.py` (new pictures), and `SYSTEM_PROMPT` plus `localAnswer` in
-`support.js` (the support chat), and the price text in `index.html`.
+`bot/make_art.py` (new pictures), `DEFAULT_PRICE` in `bot/make_video.py` (new
+videos), and `SYSTEM_PROMPT` plus `localAnswer` in `support.js` (the support
+chat), and the price text in `index.html`.
+
+## AI videos
+
+Videos are products with `"type": "video"` in `products.json`. A video product
+can have a `"video"` value (for example `videos/ocean-sunset.mp4`). The gallery
+shows a small video player and a Video badge on it. Videos without a `"video"`
+file show the poster picture with the badge. Buyers pay the same way as for
+pictures and get the video file by email.
+
+## Turn on the video bot
+
+`bot/make_video.py` makes one 5 second video with WaveSpeedAI
+(`alibaba/happywan/text-to-video`, 720p) and adds it to `products.json`.
+It uses the same key secret as the picture bot. Open the Actions tab, click
+**Make AI video**, then click **Run workflow**. The workflow also runs every
+Sunday at 16:00 UTC. Each video costs about $0.24 to $0.48 in WaveSpeedAI
+credits. Change the prompts in `bot/video_prompts.json`.
 
 ## How buyers pay
 
@@ -62,8 +81,28 @@ per visitor network. If the API is busy or slow, the chat uses set answers
 from `localAnswer` in `support.js`.
 
 To change the shop facts the AI uses, edit `SYSTEM_PROMPT` in `support.js`
-and the set answers in `localAnswer`. When you get a SparrowDesk widget ID,
-add its script to `index.html` and remove `support.js`.
+and the set answers in `localAnswer`.
+
+### When a visitor asks for an agent
+
+If a visitor writes "agent", "human", "real person", or "owner", the chat does
+not ask the AI. It shows an **Email the owner** button. The button opens the
+visitor's email app with their message ready to send to amenj8405@gmail.com,
+and a **Copy owner email** button copies the address. GitHub Pages has no
+server, so the chat cannot carry live two-way messages by itself.
+
+### Live two-way chat (optional, Tawk.to)
+
+For real live chat with a human (you), use Tawk.to. It is free forever, has
+phone apps, and can open chats from the visitor's message.
+
+1. Sign up at https://dashboard.tawk.to/signup (free).
+2. In the dashboard, open **Administration**, then **Chat Widget**.
+3. Copy the widget code and send it to me. The code is public and safe to
+   share. It looks like `https://embed.tawk.to/PROPERTY_ID/WIDGET_ID`.
+4. I add it to `index.html` before `</body>` and remove `support.js`.
+   Then the Tawk.to chat (with its free AI Assist) runs the chat, and you
+   answer in the Tawk.to web dashboard or phone app.
 
 ## Pages settings
 

@@ -1,7 +1,7 @@
 # AI Art Shop
 
 A shop website for selling AI-made pictures as digital downloads.
-It is published with GitHub Pages at https://dreamframe.isroot.in/.
+It is published with GitHub Pages.
 
 ## How the shop works
 
@@ -18,7 +18,7 @@ It is published with GitHub Pages at https://dreamframe.isroot.in/.
 1. Make an account at https://wavespeed.ai and make an API key at
    https://wavespeed.ai/accesskey.
 2. In this repo, open Settings > Secrets and variables > Actions, then click
-   **New repository secret**. Name it `waveaiapi` and paste the key.
+   **New repository secret**. Name it `WAVESPEED_API_KEY` and paste the key.
 3. Open the Actions tab, click **Make AI art**, then click **Run workflow**.
 4. When the run is green, the new picture shows on the site.
 
@@ -45,7 +45,23 @@ For debit and credit card payments, the Cash App account must be a Cash App for
 Business account. A personal Cash App account can only receive money from other
 Cash App accounts.
 
+## Support chat
+
+The Support button at the bottom right opens a chat helper. `support.js` sends
+the question to the free Pollinations text API (`https://text.pollinations.ai/openai`).
+No account or key is needed. The free plan allows one reply every 45 seconds
+per visitor network. If the API is busy or slow, the chat uses set answers
+from `localAnswer` in `support.js`.
+
+To change the shop facts the AI uses, edit `SYSTEM_PROMPT` in `support.js`
+and the set answers in `localAnswer`. When you get a SparrowDesk widget ID,
+add its script to `index.html` and remove `support.js`.
+
 ## Pages settings
 
-Custom domain: `dreamframe.isroot.in` (file `CNAME`). Source: branch `main`,
-folder `/ (root)`.
+In the repository, open Settings, then Pages. Set Source to "Deploy from a
+branch", Branch to `main`, folder to `/ (root)`, and click Save.
+
+## Live site
+
+https://amenj8405-hash.github.io/my-website/

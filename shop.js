@@ -10,14 +10,29 @@
   }
 
   function makeCard(item) {
+    var isVideo = item.type === "video";
     var card = el("article", "card");
 
     var thumb = el("div", "thumb");
-    var img = el("img");
-    img.src = item.image;
-    img.alt = item.title || "AI picture";
-    img.loading = "lazy";
-    thumb.appendChild(img);
+    if (isVideo && item.video) {
+      var video = el("video");
+      video.src = item.video;
+      if (item.image) video.poster = item.image;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.controls = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-label", item.title || "AI video");
+      thumb.appendChild(video);
+    } else {
+      var img = el("img");
+      img.src = item.image;
+      img.alt = item.title || (isVideo ? "AI video" : "AI picture");
+      img.loading = "lazy";
+      thumb.appendChild(img);
+    }
+    if (isVideo) thumb.appendChild(el("span", "badge", "Video"));
     card.appendChild(thumb);
 
     var body = el("div", "card-body");

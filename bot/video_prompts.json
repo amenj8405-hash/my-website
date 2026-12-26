@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Neon Drive",
+    "description": "A car driving through a rainy neon city at night, slow camera push-in.",
+    "prompt": "Cinematic short clip of a car driving through a rainy neon city street at night, purple and cyan lights reflecting on wet pavement, slow camera push-in, smooth motion"
+  },
+  {
+    "title": "Ocean Sunset",
+    "description": "Waves rolling onto a beach under a warm orange sunset sky.",
+    "prompt": "Gentle ocean waves rolling onto a sandy beach at sunset, warm orange and pink sky, soft golden light on the water, slow steady camera move, peaceful mood"
+  },
+  {
+    "title": "Morning Coffee",
+    "description": "Steam rising from a fresh cup of coffee in slow motion.",
+    "prompt": "Close-up slow motion shot of steam rising from a white cup of coffee on a wooden table by a sunny window, soft morning light, warm cozy mood"
+  },
+  {
+    "title": "Sky Balloons",
+    "description": "Colorful hot air balloons floating over a green valley at sunrise.",
+    "prompt": "Colorful hot air balloons floating over a misty green valley at sunrise, soft golden light, slow aerial camera drift, bright dreamy mood"
+  },
+  {
+    "title": "Garden Robot",
+    "description": "A small friendly robot waving in a field of wildflowers.",
+    "prompt": "A small friendly round robot waving its hand in a field of wildflowers, warm afternoon light, soft bokeh background, gentle camera orbit, cheerful mood"
+  }
+]

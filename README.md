@@ -13,7 +13,7 @@ downloads. It is published with GitHub Pages.
 - `.github/workflows/make-art.yml` runs the picture bot every day, and also
   when you start it by hand.
 
-Shirts are a separate website: **AI Shirt Shop** at
+Shirts are a separate website: **Dreamframe Tees** at
 https://amenj8405-hash.github.io/shirts/ (repo `amenj8405-hash/shirts`).
 
 ## Turn on the picture bot

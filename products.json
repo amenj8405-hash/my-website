@@ -1,1 +1,52 @@
-"""placeholder"""
+[
+  {
+    "id": "picture-one",
+    "title": "Picture One",
+    "description": "Write one short line about this picture here.",
+    "price": "$0.99",
+    "image": "images/placeholder-1.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "picture-two",
+    "title": "Picture Two",
+    "description": "Write one short line about this picture here.",
+    "price": "$0.99",
+    "image": "images/placeholder-2.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "picture-three",
+    "title": "Picture Three",
+    "description": "Write one short line about this picture here.",
+    "price": "$0.99",
+    "image": "images/placeholder-3.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "picture-four",
+    "title": "Picture Four",
+    "description": "Write one short line about this picture here.",
+    "price": "$0.99",
+    "image": "images/placeholder-4.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "video-one",
+    "type": "video",
+    "title": "Video One",
+    "description": "AI-made video. Full video file sent by email.",
+    "price": "$1.99",
+    "image": "images/placeholder-5.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "video-two",
+    "type": "video",
+    "title": "Video Two",
+    "description": "AI-made video. Full video file sent by email.",
+    "price": "$1.99",
+    "image": "images/placeholder-6.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  }
+]

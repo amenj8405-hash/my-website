@@ -30,5 +30,23 @@
     "price": "$2.99",
     "image": "images/placeholder-4.svg",
     "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "video-one",
+    "type": "video",
+    "title": "Video One",
+    "description": "AI-made video. Full video file sent by email.",
+    "price": "$4.99",
+    "image": "images/placeholder-5.svg",
+    "buy": "https://cash.app/$amenjohnson13"
+  },
+  {
+    "id": "video-two",
+    "type": "video",
+    "title": "Video Two",
+    "description": "AI-made video. Full video file sent by email.",
+    "price": "$4.99",
+    "image": "images/placeholder-6.svg",
+    "buy": "https://cash.app/$amenjohnson13"
   }
 ]

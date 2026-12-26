@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="AI video">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2350"/>
+      <stop offset="1" stop-color="#6d3bf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g3)"/>
+  <circle cx="200" cy="185" r="52" fill="#ffffff" opacity="0.92"/>
+  <polygon points="186,158 232,185 186,212" fill="#2b2350"/>
+  <text x="200" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#ffffff" opacity="0.92">AI video</text>
+</svg>

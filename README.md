@@ -34,8 +34,19 @@ end of the list. You can also edit `title`, `description` and `price`.
 
 ## Prices
 
-Each picture costs $2.99. Any 2 pictures cost $5 together.
-Each AI video costs $4.99.
+Each picture costs $0.99. Any 2 pictures cost $1.49 together.
+Each AI video costs $1.99.
+
+Why these prices are fair (WaveSpeedAI prices, December 2026):
+
+- One picture costs about $0.005 to make. $0.99 is fair for a buyer and
+  leaves room for payment fees.
+- One 5 second video at 720p costs about $0.48 to make. $1.99 covers the cost
+  and failed tries.
+- The custom video plan (first 5 free, then $9.99 a month for up to 10 videos)
+  costs about $4.75 a month in AI credits. The rest pays for the owner's time.
+- The shirt shop price ($14.99) covers the print base cost (about $9.50) and
+  card fees.
 
 To change prices, edit `products.json` (the cards), `DEFAULT_PRICE` in
 `bot/make_art.py` (new pictures), `DEFAULT_PRICE` in `bot/make_video.py` (new
@@ -81,8 +92,8 @@ that up needs the owner's Payhip/Stripe account.
 (`alibaba/happywan/text-to-video`, 720p) and adds it to `products.json`.
 It uses the same key secret as the picture bot. Open the Actions tab, click
 **Make AI video**, then click **Run workflow**. The workflow also runs every
-Sunday at 16:00 UTC. Each video costs about $0.24 to $0.48 in WaveSpeedAI
-credits. Change the prompts in `bot/video_prompts.json`.
+Sunday at 16:00 UTC. Each video costs about $0.48 in WaveSpeedAI credits.
+Change the prompts in `bot/video_prompts.json`.
 
 ## How buyers pay
 

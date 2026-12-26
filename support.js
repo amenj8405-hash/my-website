@@ -97,7 +97,7 @@
       return "Use the Make your own AI video form on the page. Your first 5 videos are free, then it is $9.99 a month for up to 10 videos a month.";
     }
     if (/\b(shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt)\b/.test(t)) {
-      return "Shirts are on our other shop, AI Shirt Shop: https://amenj8405-hash.github.io/shirts/. Each shirt is $14.99.";
+      return "Shirts are on our other shop, Dreamframe Tees: https://amenj8405-hash.github.io/shirts/. Each shirt is $14.99.";
     }
     if (/\b(video|videos|clip|clips|animation)\b/.test(t)) {
       return "Gallery AI videos cost $4.99 each. For your own video, your first 5 are free, then $9.99 a month for up to 10 videos a month. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";

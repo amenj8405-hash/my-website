@@ -8,6 +8,7 @@
   <title>AI Art Shop</title>
   <meta name="description" content="Buy original AI-made pictures and short AI videos as digital downloads." />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="offer.css" />
 </head>
 <body>
   <header class="site-header">
@@ -30,6 +31,7 @@
         Original pictures and short videos made with AI. Pick one, pay by debit
         card, credit card, or Cash App, and get the full-size file by email.
       </p>
+      <p class="launch-offer"><strong>Launch offer:</strong> 20% off all pictures, videos and video plans until March 31, 2027.</p>
       <div class="hero-actions">
         <a class="button" href="#gallery">See the gallery</a>
         <a class="button button-ghost" href="#how">How it works</a>
@@ -38,7 +40,7 @@
 
     <section id="gallery" class="section">
       <h2>Gallery</h2>
-      <p>Pictures are $0.99 each, or any 2 for $1.49. AI videos are $1.99 each. Click Buy to purchase. Every file is sent by email.</p>
+      <p>Pictures are <span class="js-price" data-regular="$0.99">$0.79</span> each, or any 2 for <span class="js-price" data-regular="$1.49">$1.19</span>. AI videos are <span class="js-price" data-regular="$1.99">$1.59</span> each. Click Buy to purchase. Every file is sent by email.</p>
 
       <div class="cards" id="gallery-cards">
         <article class="card">
@@ -134,7 +136,7 @@
 
     <section id="make" class="section">
       <h2>Make your own AI video</h2>
-      <p>Tell me what you want to see. Your first 5 videos are free. After that, a subscription is $9.99 a month for up to 10 videos a month, paid by card or Cash App. Videos are 5 seconds long, 720p, and come by email.</p>
+      <p>Tell me what you want to see. Your first 5 videos are free. After that, a subscription is <span class="js-price" data-regular="$9.99">$7.99</span> a month for up to 10 videos a month, paid by card or Cash App. The launch price is for the first 3 months, then it is $9.99 a month. Videos are 5 seconds long, 720p, and come by email.</p>
       <form class="request-form" id="video-request">
         <label for="vr-idea">What should the video show?</label>
         <textarea id="vr-idea" rows="3" maxlength="600" required placeholder="Example: a cat surfing a wave at sunset"></textarea>
@@ -157,7 +159,7 @@
         <div class="step">
           <span class="step-number">2</span>
           <h3>Pay by card or Cash App</h3>
-          <p>Send the price to <strong>$amenjohnson13</strong> on Cash App: $0.99 for one picture, $1.49 for two pictures, or $1.99 for one video. On the payment page, pay with a debit card, a credit card (Visa, Mastercard, American Express, Discover), or your Cash App balance.</p>
+          <p>Send the price to <strong>$amenjohnson13</strong> on Cash App: <span class="js-price" data-regular="$0.99">$0.79</span> for one picture, <span class="js-price" data-regular="$1.49">$1.19</span> for two pictures, or <span class="js-price" data-regular="$1.99">$1.59</span> for one video. On the payment page, pay with a debit card, a credit card (Visa, Mastercard, American Express, Discover), or your Cash App balance.</p>
         </div>
         <div class="step">
           <span class="step-number">3</span>

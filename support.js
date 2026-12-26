@@ -1,18 +1,32 @@
 (function () {
   var API = "https://text.pollinations.ai/openai";
+
+  // Launch offer: 20% off until March 31, 2027 (UTC).
+  var OFFER_END = Date.UTC(2027, 2, 31, 23, 59, 59);
+  var OFFER = Date.now() <= OFFER_END;
+  var PRICE_PIC = OFFER ? "$0.79" : "$0.99";
+  var PRICE_TWO = OFFER ? "$1.19" : "$1.49";
+  var PRICE_VID = OFFER ? "$1.59" : "$1.99";
+  var PRICE_PLAN = OFFER ? "$7.99" : "$9.99";
+  var OFFER_LINE = OFFER
+    ? "Launch offer until March 31, 2027: 20% off. Pictures are $0.79 each, any 2 for $1.19, and AI videos are $1.59. After March 31, prices go back to $0.99 each, 2 for $1.49, and $1.99. "
+    : "";
+
   var SYSTEM_PROMPT =
     "You are the support helper for AI Art Shop (dreamframe.isroot.in). " +
-    "Facts: Each picture costs $0.99 (USD) unless the price on the card says otherwise. " +
-    "Any 2 pictures cost $1.49 together: the buyer pays $1.49 and says which 2 pictures in the email. " +
-    "Each AI video costs $1.99 (USD). " +
+    "Facts: Each picture costs " + PRICE_PIC + " (USD) unless the price on the card says otherwise. " +
+    "Any 2 pictures cost " + PRICE_TWO + " together: the buyer pays " + PRICE_TWO + " and says which 2 pictures in the email. " +
+    "Each AI video costs " + PRICE_VID + " (USD). " +
+    OFFER_LINE +
     "Payment is at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance. " +
     "After paying, the buyer emails the payment receipt to amenj8405@gmail.com " +
     "and says which picture or video they bought. The full-size file comes back by email. " +
     "The shop sells AI pictures and short AI videos. Nothing is shipped. " +
     "People can also ask for their own AI video with the Make your own AI video form on the page " +
     "(the form opens their email app) or by emailing amenj8405@gmail.com. " +
-    "Their first 5 custom videos are free. After 5 free videos, a subscription is $9.99 a month " +
+    "Their first 5 custom videos are free. After 5 free videos, a subscription is " + PRICE_PLAN + " a month " +
     "for up to 10 custom videos a month, paid by card or Cash App to $amenjohnson13. " +
+    (OFFER ? "The $7.99 plan price is the launch price for the first 3 months. After that it is $9.99 a month. " : "") +
     "Venmo and PayPal are coming soon, not yet available. " +
     "Debit and credit cards are accepted. Buyers do not need a Cash App account to pay by card. " +
     "If the person asks for a real person, an agent, or the owner, say the owner is not in the chat, " +
@@ -101,26 +115,31 @@
     if (/\b(hi|hello|hey|morning|afternoon|evening)\b/.test(t)) {
       return "Hi! Ask me about the price, payment, or how you get your file.";
     }
+    if (/\b(discount|deal|offer|sale|promo|coupon|launch|20%)\b/.test(t)) {
+      return OFFER
+        ? "Yes! Launch offer until March 31, 2027: 20% off everything. Pictures are $0.79 each (2 for $1.19), AI videos are $1.59 each, and the custom video plan is $7.99 a month for the first 3 months, then $9.99."
+        : "The launch offer has ended. Pictures are $0.99 each (2 for $1.49), AI videos are $1.99 each, and the custom video plan is $9.99 a month.";
+    }
     if (/\b(venmo|paypal)\b/.test(t)) {
       return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(free|trial|subscription|subscribe|monthly|month|plan)\b/.test(t)) {
-      return "Your first 5 custom videos are free. After that, a subscription is $9.99 a month for up to 10 videos a month, paid by card or Cash App. Use the Make your own AI video form on the page, or email amenj8405@gmail.com.";
+      return "Your first 5 custom videos are free. After that, a subscription is " + PRICE_PLAN + " a month for up to 10 videos a month" + (OFFER ? " (launch price for the first 3 months, then $9.99)" : "") + ", paid by card or Cash App. Use the Make your own AI video form on the page, or email amenj8405@gmail.com.";
     }
     if (/\b(make|custom|own|request|create|idea)\b/.test(t)) {
-      return "Use the Make your own AI video form on the page. Your first 5 videos are free, then it is $9.99 a month for up to 10 videos a month.";
+      return "Use the Make your own AI video form on the page. Your first 5 videos are free, then it is " + PRICE_PLAN + " a month for up to 10 videos a month.";
     }
     if (/\b(shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt)\b/.test(t)) {
-      return "Shirts are on our other shop, Dreamframe Tees: https://amenj8405-hash.github.io/shirts/. Each shirt is $14.99.";
+      return "Shirts are on our other shop, Dreamframe Tees: https://amenj8405-hash.github.io/shirts/. The shirt shop has the same launch offer: 20% off until March 31, 2027.";
     }
     if (/\b(video|videos|clip|clips|animation)\b/.test(t)) {
-      return "Gallery AI videos cost $1.99 each. For your own video, your first 5 are free, then $9.99 a month for up to 10 videos a month. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
+      return "Gallery AI videos cost " + PRICE_VID + " each. For your own video, your first 5 are free, then " + PRICE_PLAN + " a month for up to 10 videos a month. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$)\b/.test(t)) {
-      return "Pictures cost $0.99 each, or any 2 for $1.49. AI videos cost $1.99 each. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
+      return "Pictures cost " + PRICE_PIC + " each, or any 2 for " + PRICE_TWO + ". AI videos cost " + PRICE_VID + " each. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Pictures are $0.99 (any 2 for $1.49) and AI videos are $1.99. Venmo and PayPal are coming soon.";
+      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Pictures are " + PRICE_PIC + " (any 2 for " + PRICE_TWO + ") and AI videos are " + PRICE_VID + ". Venmo and PayPal are coming soon.";
     }
     if (/\b(file|download|deliver|delivery|receipt|email|order|receive|get)\b/.test(t)) {
       return "After you pay, email your receipt to amenj8405@gmail.com and say which picture or video you bought. The full-size file comes back by email.";

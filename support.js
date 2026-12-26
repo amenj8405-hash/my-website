@@ -5,17 +5,16 @@
     "Facts: Each picture costs $2.99 (USD) unless the price on the card says otherwise. " +
     "Any 2 pictures cost $5 together: the buyer pays $5 and says which 2 pictures in the email. " +
     "Each AI video costs $4.99 (USD). " +
-    "Payment is by Cash App to $amenjohnson13 (https://cash.app/$amenjohnson13). " +
+    "Payment is at https://cash.app/$amenjohnson13 by debit card, credit card (Visa, Mastercard, American Express, Discover), or Cash App balance. " +
     "After paying, the buyer emails the payment receipt to amenj8405@gmail.com " +
     "and says which picture or video they bought. The full-size file comes back by email. " +
     "The shop sells AI pictures and short AI videos. Nothing is shipped. " +
-    "T-shirts are sold at a different shop, AI Shirt Shop: https://amenj8405-hash.github.io/shirts/. " +
     "People can also ask for their own AI video with the Make your own AI video form on the page " +
     "(the form opens their email app) or by emailing amenj8405@gmail.com. " +
     "Their first 5 custom videos are free. After 5 free videos, a subscription is $9.99 a month " +
-    "for up to 10 custom videos a month, paid on Cash App to $amenjohnson13. " +
+    "for up to 10 custom videos a month, paid by card or Cash App to $amenjohnson13. " +
     "Venmo and PayPal are coming soon, not yet available. " +
-    "Debit and credit cards work only through a Cash App for Business account. " +
+    "Debit and credit cards are accepted. Buyers do not need a Cash App account to pay by card. " +
     "If the person asks for a real person, an agent, or the owner, say the owner is not in the chat, " +
     "and tell them to tap the Email the owner button or email amenj8405@gmail.com. " +
     "For payment problems, missing files, or anything you are not sure about, " +
@@ -89,10 +88,10 @@
       return "Hi! Ask me about the price, payment, or how you get your file.";
     }
     if (/\b(venmo|paypal)\b/.test(t)) {
-      return "Venmo and PayPal are coming soon. For now, pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Venmo and PayPal are coming soon. For now, pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(free|trial|subscription|subscribe|monthly|month|plan)\b/.test(t)) {
-      return "Your first 5 custom videos are free. After that, a subscription is $9.99 a month for up to 10 videos a month. Use the Make your own AI video form on the page, or email amenj8405@gmail.com.";
+      return "Your first 5 custom videos are free. After that, a subscription is $9.99 a month for up to 10 videos a month, paid by card or Cash App. Use the Make your own AI video form on the page, or email amenj8405@gmail.com.";
     }
     if (/\b(make|custom|own|request|create|idea)\b/.test(t)) {
       return "Use the Make your own AI video form on the page. Your first 5 videos are free, then it is $9.99 a month for up to 10 videos a month.";
@@ -101,13 +100,13 @@
       return "Shirts are on our other shop, AI Shirt Shop: https://amenj8405-hash.github.io/shirts/. Each shirt is $14.99.";
     }
     if (/\b(video|videos|clip|clips|animation)\b/.test(t)) {
-      return "Gallery AI videos cost $4.99 each. For your own video, your first 5 are free, then $9.99 a month for up to 10 videos a month. Pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Gallery AI videos cost $4.99 each. For your own video, your first 5 are free, then $9.99 a month for up to 10 videos a month. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$)\b/.test(t)) {
-      return "Pictures cost $2.99 each, or any 2 for $5. AI videos cost $4.99 each. Pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Pictures cost $2.99 each, or any 2 for $5. AI videos cost $4.99 each. Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay on Cash App to $amenjohnson13: https://cash.app/$amenjohnson13. Pictures are $2.99 (any 2 for $5) and AI videos are $4.99. Venmo and PayPal are coming soon.";
+      return "Pay by debit card, credit card, or Cash App at https://cash.app/$amenjohnson13. Pictures are $2.99 (any 2 for $5) and AI videos are $4.99. Venmo and PayPal are coming soon.";
     }
     if (/\b(file|download|deliver|delivery|receipt|email|order|receive|get)\b/.test(t)) {
       return "After you pay, email your receipt to amenj8405@gmail.com and say which picture or video you bought. The full-size file comes back by email.";

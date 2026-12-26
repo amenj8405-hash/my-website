@@ -8,11 +8,8 @@
     "Payment is by Cash App to $amenjohnson13 (https://cash.app/$amenjohnson13). " +
     "After paying, the buyer emails the payment receipt to amenj8405@gmail.com " +
     "and says which picture or video they bought. The full-size file comes back by email. " +
-    "The shop sells AI pictures, short AI videos, and T-shirts with original AI-made designs. " +
-    "Pictures and videos are digital files sent by email. Shirts are sent in the mail. " +
-    "Each shirt costs $24.99 (USD) in sizes S, M, L, XL and XXL. " +
-    "To buy a shirt, the buyer pays on Cash App, then emails the receipt to amenj8405@gmail.com " +
-    "with the shirt name, size, and shipping address. Shirt designs are original: no logos, brands, or copies. " +
+    "The shop sells AI pictures and short AI videos. Nothing is shipped. " +
+    "T-shirts are sold at a different shop, AI Shirt Shop: https://amenj8405-hash.github.io/shirts/. " +
     "People can also ask for their own AI video with the Make your own AI video form on the page " +
     "(the form opens their email app) or by emailing amenj8405@gmail.com. " +
     "Their first 5 custom videos are free. After 5 free videos, a subscription is $9.99 a month " +
@@ -100,17 +97,17 @@
     if (/\b(make|custom|own|request|create|idea)\b/.test(t)) {
       return "Use the Make your own AI video form on the page. Your first 5 videos are free, then it is $9.99 a month for up to 10 videos a month.";
     }
-    if (/\b(shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt|apparel|clothes|clothing|size|sizes)\b/.test(t)) {
-      return "Shirts cost $24.99 each in sizes S to XXL. Pay on Cash App at https://cash.app/$amenjohnson13, then email your receipt with the shirt name, size, and shipping address to amenj8405@gmail.com.";
+    if (/\b(shirt|shirts|tee|tees|t-shirt|t-shirts|tshirt)\b/.test(t)) {
+      return "Shirts are on our other shop, AI Shirt Shop: https://amenj8405-hash.github.io/shirts/. Each shirt is $14.99.";
     }
     if (/\b(video|videos|clip|clips|animation)\b/.test(t)) {
       return "Gallery AI videos cost $4.99 each. For your own video, your first 5 are free, then $9.99 a month for up to 10 videos a month. Pay with Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(price|cost|how much|fee|expensive|dollar|\$)\b/.test(t)) {
-      return "Pictures cost $2.99 each, or any 2 for $5. AI videos cost $4.99 each. Shirts cost $24.99 each. Pay with Cash App at https://cash.app/$amenjohnson13.";
+      return "Pictures cost $2.99 each, or any 2 for $5. AI videos cost $4.99 each. Pay with Cash App at https://cash.app/$amenjohnson13.";
     }
     if (/\b(pay|payment|cash|card|debit|credit|buy|purchase)\b/.test(t)) {
-      return "Pay on Cash App to $amenjohnson13: https://cash.app/$amenjohnson13. Pictures are $2.99 (any 2 for $5), AI videos are $4.99, and shirts are $24.99. Venmo and PayPal are coming soon.";
+      return "Pay on Cash App to $amenjohnson13: https://cash.app/$amenjohnson13. Pictures are $2.99 (any 2 for $5) and AI videos are $4.99. Venmo and PayPal are coming soon.";
     }
     if (/\b(file|download|deliver|delivery|receipt|email|order|receive|get)\b/.test(t)) {
       return "After you pay, email your receipt to amenj8405@gmail.com and say which picture or video you bought. The full-size file comes back by email.";
